@@ -12,6 +12,7 @@ interface AudioPlayerProps {
 export function AudioPlayer({ track }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const canPlay = Boolean(track.streamUrl);
+  const downloadFileName = buildDownloadFileName(track.artist.name, track.title);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -154,7 +155,7 @@ export function AudioPlayer({ track }: AudioPlayerProps) {
               : " • повний потік"}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-sky-300/30 bg-sky-400/10 text-white transition hover:bg-sky-400/20 disabled:cursor-not-allowed disabled:opacity-40"
             disabled={!canPlay}
@@ -164,6 +165,18 @@ export function AudioPlayer({ track }: AudioPlayerProps) {
             {isPlaying ? <PauseIcon /> : <PlayIcon />}
           </button>
           <FavoriteButton showLabel track={track} />
+          {canPlay ? (
+            <a
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-100 transition hover:border-sky-300/30 hover:bg-white/10 hover:text-white"
+              download={downloadFileName}
+              href={track.streamUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <DownloadIcon />
+              <span>Завантажити</span>
+            </a>
+          ) : null}
         </div>
       </div>
       <div className="mt-6">
@@ -225,4 +238,27 @@ function PauseIcon() {
       <path d="M8 6.5h3v11H8zm5 0h3v11h-3z" />
     </svg>
   );
+}
+
+function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24">
+      <path
+        d="M12 4v10m0 0 4-4m-4 4-4-4M5 18h14"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
+function buildDownloadFileName(artistName: string, trackTitle: string) {
+  const safeValue = `${artistName} - ${trackTitle}`
+    .replace(/[<>:"/\\|?*\u0000-\u001F]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return `${safeValue || "musicwave-track"}.mp3`;
 }
