@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { AccessibilityControls } from "@/components/accessibility/accessibility-controls";
 import { NAV_LINKS } from "@/lib/constants";
 import { useFavorites } from "@/components/providers/favorites-provider";
 
@@ -32,7 +33,7 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-2 md:flex">
+        <nav aria-label="Основна навігація" className="hidden items-center gap-2 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
             const isFavorites = link.href === "/favorites";
@@ -58,19 +59,22 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <button
-          aria-label={isMenuOpen ? "Закрити меню" : "Відкрити меню"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:bg-white/10 md:hidden"
-          onClick={() => setIsMenuOpen((currentValue) => !currentValue)}
-          type="button"
-        >
-          {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
-        </button>
+        <div className="flex items-center gap-2">
+          <AccessibilityControls />
+          <button
+            aria-label={isMenuOpen ? "Закрити меню" : "Відкрити меню"}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:bg-white/10 md:hidden"
+            onClick={() => setIsMenuOpen((currentValue) => !currentValue)}
+            type="button"
+          >
+            {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
       </div>
 
       {isMenuOpen ? (
         <div className="border-t border-white/10 bg-slate-950/95 px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-2">
+          <nav aria-label="Мобільна навігація" className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
               const isFavorites = link.href === "/favorites";

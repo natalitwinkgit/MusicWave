@@ -1,6 +1,16 @@
 export const APP_NAME = "MusicWave";
 export const APP_DESCRIPTION =
-  "MusicWave допомагає шукати музику, відкривати артистів і слухати треки з Audius у сучасному dark UI.";
+  "MusicWave - музичний сайт для пошуку треків, відкриття артистів і прослуховування музики з Audius та iTunes.";
+export const APP_KEYWORDS = [
+  "MusicWave",
+  "музичний сайт",
+  "пошук музики",
+  "слухати треки онлайн",
+  "Audius",
+  "iTunes preview",
+  "артисти",
+  "музичні добірки",
+];
 export const AUDIUS_APP_NAME = "MusicWave";
 export const DEFAULT_REVALIDATE_SECONDS = 300;
 export const SITE_URL =
@@ -23,3 +33,4 @@ export const GENRE_GRADIENTS = [
 
 export const FAVORITES_STORAGE_KEY = "musicwave:favorites";
 export const FAVORITES_UPDATED_EVENT = "musicwave:favorites-updated";
+export const ACCESSIBILITY_STORAGE_KEY = "musicwave:accessibility";
