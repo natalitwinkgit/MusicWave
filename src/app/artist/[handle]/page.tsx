@@ -7,6 +7,7 @@ import { ArtworkFrame } from "@/components/ui/artwork-frame";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { APP_NAME } from "@/lib/constants";
 import {
   formatCompactNumber,
   formatSourceBadge,
@@ -27,15 +28,28 @@ export async function generateMetadata({
 
   try {
     const artist = await getArtistByHandle(handle);
+    const description = truncateText(
+      artist.bio ||
+        `Переглядайте профіль артиста ${artist.name}, його треки та коротку інформацію на ${APP_NAME}.`,
+      150,
+    );
 
     return {
       title: artist.name,
-      description: truncateText(artist.bio, 140),
+      description,
+      alternates: {
+        canonical: `/artist/${handle}`,
+      },
+      openGraph: {
+        title: `${artist.name} - артист у MusicWave`,
+        description,
+        url: `/artist/${handle}`,
+      },
     };
   } catch {
     return {
-      title: "Артист",
-      description: "Сторінка артиста у MusicWave.",
+      title: "Сторінка артиста",
+      description: "Сторінка артиста на музичному сайті MusicWave.",
     };
   }
 }
@@ -62,7 +76,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
       <section className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-slate-950/70 shadow-[0_40px_120px_-70px_rgba(96,165,250,0.55)]">
         {artistData.coverUrl ? (
           <img
-            alt={artistData.name}
+            alt={`Фонове зображення артиста ${artistData.name}`}
             className="absolute inset-0 h-full w-full object-cover opacity-35"
             src={artistData.coverUrl}
           />
@@ -72,22 +86,22 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,_rgba(2,6,23,0.24),_rgba(2,6,23,0.95))]" />
         <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:items-end lg:p-10">
           <ArtworkFrame
-            alt={artistData.name}
+            alt={`Фото артиста ${artistData.name}`}
             className="h-32 w-32 sm:h-40 sm:w-40"
             src={artistData.avatarUrl}
           />
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-slate-100">
-                Artist profile
+                Профіль артиста
               </span>
               {artistData.isVerified ? (
                 <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-100">
-                  Verified on Audius
+                  Підтверджено в Audius
                 </span>
               ) : artistData.source === "itunes" ? (
                 <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-100">
-                  iTunes preview artist
+                  Артист з iTunes preview
                 </span>
               ) : null}
             </div>
@@ -133,7 +147,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  {artistData.source === "itunes" ? "Apple Music" : "Вебсайт"}
+                  {artistData.source === "itunes" ? "Apple Music" : "Офіційний сайт"}
                 </Link>
               ) : null}
             </div>
@@ -148,7 +162,7 @@ export default async function ArtistPage({ params }: ArtistPageProps) {
               ? "Швидкі preview цього артиста, отримані через iTunes Search API."
               : "Усі доступні треки цього артиста, отримані напряму з Audius."
           }
-          eyebrow="Discography"
+          eyebrow="Дискографія"
           title={`Треки ${artistData.name}`}
         />
         {tracksData.length > 0 ? (

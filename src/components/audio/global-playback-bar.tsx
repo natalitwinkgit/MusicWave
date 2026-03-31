@@ -30,7 +30,7 @@ export function GlobalPlaybackBar() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
             <ArtworkFrame
-              alt={activeTrack.title}
+              alt={`Обкладинка треку ${activeTrack.title}`}
               className="h-16 w-16 shrink-0"
               rounded="lg"
               src={activeTrack.artworkUrl}

@@ -6,6 +6,7 @@ import { ArtworkFrame } from "@/components/ui/artwork-frame";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { APP_NAME } from "@/lib/constants";
 import {
   formatCompactNumber,
   formatLongDate,
@@ -27,18 +28,28 @@ export async function generateMetadata({
 
   try {
     const track = await getTrackById(id);
+    const description = truncateText(
+      track.description ??
+        `Слухайте трек ${track.title} від ${track.artist.name} на ${APP_NAME} та переглядайте пов'язані музичні рекомендації.`,
+      150,
+    );
 
     return {
       title: track.title,
-      description: truncateText(
-        track.description ?? `${track.title} by ${track.artist.name} on MusicWave.`,
-        140,
-      ),
+      description,
+      alternates: {
+        canonical: `/track/${id}`,
+      },
+      openGraph: {
+        title: `${track.title} - ${track.artist.name}`,
+        description,
+        url: `/track/${id}`,
+      },
     };
   } catch {
     return {
-      title: "Трек",
-      description: "Сторінка треку у MusicWave.",
+      title: "Сторінка треку",
+      description: "Сторінка треку на музичному сайті MusicWave.",
     };
   }
 }
@@ -68,7 +79,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
       <section className="grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
         <div className="space-y-5 rounded-[2.5rem] border border-white/10 bg-white/5 p-6 shadow-[0_40px_120px_-70px_rgba(96,165,250,0.55)]">
           <ArtworkFrame
-            alt={trackData.title}
+            alt={`Обкладинка треку ${trackData.title}`}
             className="aspect-square"
             src={trackData.artworkUrl}
           />
@@ -93,7 +104,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
         <div className="space-y-6">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-sky-300/80">
-              Now playing
+              Сторінка треку
             </p>
             <div>
               <h1 className="balanced-copy font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
@@ -159,7 +170,7 @@ export default async function TrackPage({ params }: TrackPageProps) {
       <section className="space-y-6">
         <SectionHeading
           description="Ще кілька треків від цього артиста, щоб продовжити прослуховування."
-          eyebrow="More"
+          eyebrow="Більше музики"
           title={`Ще від ${trackData.artist.name}`}
         />
         {moreTracksData.length > 0 ? (

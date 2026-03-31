@@ -82,9 +82,10 @@ export function SearchShell() {
     <div className="space-y-10">
       <section className="rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_42%),linear-gradient(135deg,_rgba(8,15,35,0.96),_rgba(15,23,42,0.9)_56%,_rgba(36,18,61,0.8))] p-6 shadow-[0_30px_120px_-60px_rgba(56,189,248,0.45)] sm:p-8">
         <SectionHeading
-          description="Шукайте улюблені треки й артистів одночасно в Audius та iTunes. Для частини результатів MusicWave покаже миттєве 30-секундне preview, щоб можна було одразу слухати."
-          eyebrow="Discover"
-          title="Пошук без зайвого шуму"
+          description="Шукайте треки, жанри та сторінки артистів одночасно в Audius і iTunes. Частина результатів одразу має 30-секундне preview, щоб ви могли швидко оцінити музику."
+          eyebrow="Пошук музики"
+          level={1}
+          title="Знайдіть треки та артистів в одному місці"
         />
         <div className="mt-8 rounded-[1.75rem] border border-white/10 bg-slate-950/60 p-3">
           <label className="sr-only" htmlFor="search-query">
@@ -127,7 +128,7 @@ export function SearchShell() {
         <section className="space-y-6">
           <SectionHeading
             description={`Знайдено ${results.tracks.length} треків для запиту “${deferredQuery}”. Результати можуть містити повні Audius-стріми та iTunes preview.`}
-            eyebrow="Tracks"
+            eyebrow="Треки"
             title="Результати по треках"
           />
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -146,7 +147,7 @@ export function SearchShell() {
         <section className="space-y-6">
           <SectionHeading
             description="Артисти, які найбільше відповідають вашому запиту."
-            eyebrow="Artists"
+            eyebrow="Артисти"
             title="Результати по артистах"
           />
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">

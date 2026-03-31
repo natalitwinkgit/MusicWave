@@ -28,7 +28,7 @@ export function TrackCard({ track, accent = "violet" }: TrackCardProps) {
       <div className="relative space-y-5 p-5">
         <Link className="block" href={`/track/${track.id}`}>
           <ArtworkFrame
-            alt={track.title}
+            alt={`Обкладинка треку ${track.title}`}
             className="aspect-square transition duration-300 group-hover:scale-[1.02]"
             src={track.artworkUrl}
           />

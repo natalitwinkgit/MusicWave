@@ -10,10 +10,10 @@ export function SiteFooter() {
             MusicWave
           </p>
           <h2 className="font-display text-2xl font-semibold text-white">
-            Акуратний музичний простір для пошуку, прослуховування й збереження треків.
+            Музичний простір для пошуку треків, відкриття артистів і збереження улюбленої музики.
           </h2>
           <p className="max-w-2xl text-sm leading-7 text-slate-400">
-            Побудовано на Next.js App Router, TypeScript, Tailwind CSS і публічному API Audius.
+            Сайт створено на Next.js App Router, TypeScript, Tailwind CSS та інтегровано з Audius і iTunes для музичного пошуку.
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">
@@ -34,8 +34,8 @@ export function SiteFooter() {
           <div>
             <p className="text-sm font-semibold text-white">Автор</p>
             <div className="mt-4 space-y-3 text-sm text-slate-400">
-              <p>Generated for the MusicWave showcase.</p>
-              <p>Design direction: neon dusk, minimal motion, responsive first.</p>
+              <p>Навчальний вебпроєкт MusicWave для лабораторної роботи з оптимізації сайту.</p>
+              <p>Адаптивний інтерфейс орієнтований на швидкий пошук музики та зручне прослуховування треків.</p>
             </div>
           </div>
         </div>
